@@ -14,7 +14,6 @@ function field(array $in, string $key, int $max): string {
 
 $roles = ['Developer', 'Landowner'];
 $types = ['Plotted development', 'Independent villa', 'Apartment', 'Commercial building', 'Other'];
-$times = ['Morning (10 AM – 1 PM)', 'Afternoon (2 PM – 5 PM)', 'Evening (5 PM – 7 PM)'];
 
 $role = field($in, 'role', 20);
 $name = field($in, 'name', 80);
@@ -23,7 +22,6 @@ $phone = preg_replace('/\D/', '', field($in, 'phone', 20)) ?? '';
 $type = field($in, 'projectType', 40);
 $location = field($in, 'location', 120);
 $date = field($in, 'date', 10);
-$time = field($in, 'time', 40);
 
 if (strlen($phone) === 12 && str_starts_with($phone, '91')) $phone = substr($phone, 2);
 
@@ -36,7 +34,6 @@ if (!in_array($type, $types, true)) $errors['projectType'] = 'Please choose your
 if (mb_strlen($location) < 2) $errors['location'] = 'Please enter your project location.';
 $d = DateTime::createFromFormat('!Y-m-d', $date);
 if (!$d || $d->format('Y-m-d') !== $date) $errors['date'] = 'Please choose a date.';
-if (!in_array($time, $times, true)) $errors['time'] = 'Please choose a time window.';
 if ($errors) reply(422, ['error' => 'Please check the highlighted fields.', 'fields' => $errors]);
 
 $amount = (int) round(CALL_PRICE_RUPEES * 100);
@@ -53,7 +50,6 @@ $payload = [
         'project_type' => $type,
         'project_location' => $location,
         'preferred_date' => $date,
-        'preferred_time' => $time,
     ],
 ];
 

@@ -5,9 +5,8 @@ import { track } from '../track.js';
 // so if you change one here, change it there too.
 export const ROLES = ['Developer', 'Landowner'];
 export const PROJECT_TYPES = ['Plotted development', 'Independent villa', 'Apartment', 'Commercial building', 'Other'];
-export const TIME_WINDOWS = ['Morning (10 AM – 1 PM)', 'Afternoon (2 PM – 5 PM)', 'Evening (5 PM – 7 PM)'];
 
-const EMPTY = { role: 'Developer', name: '', email: '', phone: '', projectType: '', location: '', date: '', time: '' };
+const EMPTY = { role: 'Developer', name: '', email: '', phone: '', projectType: '', location: '', date: '' };
 
 function validate(f) {
   const e = {};
@@ -18,7 +17,6 @@ function validate(f) {
   if (!f.projectType) e.projectType = 'Please choose your project type.';
   if (f.location.trim().length < 2) e.location = 'Please enter your project location.';
   if (!f.date) e.date = 'Please choose a date.';
-  if (!f.time) e.time = 'Please choose a time window.';
   return e;
 }
 
@@ -165,10 +163,6 @@ export function BookingForm() {
       <div className="bf-row">
         <label className="bf-f"><span>Preferred call date</span>
           <input {...aria('date')} type="date" min={minDate || undefined} value={f.date} onChange={set('date')} />{err('date')}</label>
-        <label className="bf-f"><span>Preferred time</span>
-          <select {...aria('time')} value={f.time} onChange={set('time')}>
-            <option value="">Select a time window</option>{TIME_WINDOWS.map((t) => <option key={t}>{t}</option>)}
-          </select>{err('time')}</label>
       </div>
 
       <button className="btn btn-o btn-final" type="submit" disabled={busy} aria-busy={busy}>
