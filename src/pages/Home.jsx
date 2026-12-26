@@ -41,7 +41,7 @@ function Case({ c, small }) {
         <h3>{c.title}</h3>
       </div>
       <figure>
-        <figcaption>RESULTS IN META ADS · NAMES HIDDEN</figcaption>
+        <figcaption>RESULTS IN META ADS</figcaption>
         <div className="shot">
           <picture>
             <source media="(max-width: 600px)" srcSet={`assets/img/${c.img}-m.webp`} width={c.sizeM[0]} height={c.sizeM[1]} />
