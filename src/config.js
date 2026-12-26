@@ -3,7 +3,7 @@
 // ===========================================================================
 
 // RAZORPAY
-// The Razorpay keys are NOT here. They go in public_html/api/config.php on Hostinger.
+// The Razorpay keys are NOT here. They are set in the Cloudflare dashboard (see README).
 
 // VIDEO
 // Upload the 3-minute video to YouTube (Unlisted is fine) and paste its ID:
