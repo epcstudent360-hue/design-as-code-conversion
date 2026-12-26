@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { PayLink } from './Pay.jsx';
 
 export function Header({ cta = 'pay' }) {
@@ -28,8 +29,17 @@ export function Footer() {
 }
 
 export function StickyBar() {
+  // Hidden while the booking form is on screen, so it never covers a field being filled in.
+  const [hide, setHide] = useState(false);
+  useEffect(() => {
+    const form = document.getElementById('cta');
+    if (!form || !('IntersectionObserver' in window)) return undefined;
+    const io = new IntersectionObserver(([e]) => setHide(e.isIntersecting));
+    io.observe(form);
+    return () => io.disconnect();
+  }, []);
   return (
-    <div className="sticky-bar">
+    <div className={hide ? 'sticky-bar is-hidden' : 'sticky-bar'} aria-hidden={hide || undefined}>
       <div className="wrap">
         <p><b>Strategy call · ₹49</b><br />Developers only</p>
         <PayLink className="btn btn-o">Get Strategy • ₹49</PayLink>

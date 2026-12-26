@@ -1,0 +1,5 @@
+# Nobody may open the settings or keys files from a browser.
+<FilesMatch "^(config|keys|keys-example|_razorpay)\.php$">
+  Require all denied
+</FilesMatch>
+Options -Indexes

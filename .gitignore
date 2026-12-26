@@ -5,3 +5,6 @@
 node_modules/
 dist/
 dist-ssr/
+
+# Razorpay keys live only on the server
+public/api/keys.php

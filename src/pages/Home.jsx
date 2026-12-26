@@ -1,5 +1,6 @@
 import { Header, Footer, StickyBar } from '../components/Layout.jsx';
-import { PayLink, RazorpayButton } from '../components/Pay.jsx';
+import { PayLink } from '../components/Pay.jsx';
+import { BookingForm } from '../components/BookingForm.jsx';
 import { Video } from '../components/Video.jsx';
 import { DEEPAK_PHOTO } from '../config.js';
 import { featuredCases, moreCases, pains, agenda, steps, doBook, dontBook, faqs } from '../content.js';
@@ -186,8 +187,8 @@ export default function Home() {
             <p className="kicker">PRIVATE PROPERTY SALES STRATEGY CALL</p>
             <h2 id="cta-h">Your project. Our marketing. <em className="o">Buyers at your site.</em></h2>
             <p className="sub">Buyer targeting, creative strategy and enquiry follow-up, planned for your project in one call.</p>
-            <RazorpayButton />
-            <p className="fine">Secure payment through Razorpay. Our team will contact you within 24 hours to fix your call. Developers and landowners only. Channel partners, please don't book.</p>
+            <BookingForm />
+            <p className="fine">Secure payment through Razorpay: UPI, cards or net banking. Our team will contact you within 24 hours to confirm your call. Developers and landowners only. Channel partners, please don't book.</p>
           </div>
         </section>
       </main>

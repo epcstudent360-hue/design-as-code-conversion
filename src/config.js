@@ -2,11 +2,8 @@
 // SITE SETTINGS: the only things you normally need to change.
 // ===========================================================================
 
-// RAZORPAY PAYMENT BUTTON
-// In the Razorpay embed code, find data-payment_button_id="pl_XXXXXXXXXXXX"
-// and paste just that ID (starting with pl_) between the quotes below.
-// While it is empty, the page shows a placeholder button instead.
-export const RAZORPAY_PAYMENT_BUTTON_ID = '';
+// RAZORPAY
+// The Razorpay keys are NOT here. They go in public_html/api/config.php on Hostinger.
 
 // VIDEO
 // Upload the 3-minute video to YouTube (Unlisted is fine) and paste its ID:

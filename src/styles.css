@@ -206,3 +206,25 @@ a{color:var(--ink)} a:hover{color:var(--rust)}
 .next li{display:flex;gap:20px;padding:20px 0;border-top:1px solid #DCD5C7}
 .next .n{flex:none;width:40px;font:700 22px Montserrat,sans-serif;color:var(--rust);line-height:1.2}
 .next h3{font-size:18px;margin-bottom:4px;color:var(--ink)}
+
+/* Booking form (final section) */
+.bf{width:min(100%,560px);margin-top:10px;display:flex;flex-direction:column;gap:14px;text-align:left;background:var(--teal-2);border:1px solid var(--line);padding:clamp(18px,4vw,28px);border-radius:2px}
+.bf-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--teal);border:1px solid var(--line);padding:4px}
+.bf-seg button{min-height:40px;border:0;background:transparent;color:var(--muted-1);font:600 14px Montserrat,sans-serif;cursor:pointer;border-radius:2px}
+.bf-seg button.on{background:var(--orange);color:var(--teal)}
+.bf-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.bf-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.bf-f>span:first-child{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted-1)}
+.bf input,.bf select{width:100%;min-height:46px;padding:10px 12px;background:var(--teal);border:1px solid var(--line);border-radius:2px;color:var(--on-dark);font:500 16px Montserrat,sans-serif;color-scheme:dark}
+.bf input::placeholder{color:#7F8E8C}
+.bf input:focus,.bf select:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 2px rgba(255,138,61,.25)}
+.bf [aria-invalid=true]{border-color:#FF6B5B}
+.bf-tel{display:flex;align-items:stretch}
+.bf-tel b{display:flex;align-items:center;padding:0 12px;background:var(--teal);border:1px solid var(--line);border-right:0;color:var(--muted-1);font-weight:600;font-size:15px}
+.bf-err{font-size:12px;color:#FF8F80}
+.bf .btn-final{margin-top:6px;border:0;font-family:inherit}
+.bf .btn-final:disabled{opacity:.8;cursor:progress}
+.bf-msg{font-size:13px;line-height:1.5;color:#FFC2A0;min-height:0}
+.bf-msg:empty{display:none}
+.sticky-bar.is-hidden{visibility:hidden}
+#cta{scroll-margin-top:64px}

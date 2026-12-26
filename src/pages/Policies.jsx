@@ -53,7 +53,8 @@ export function Privacy() {
       <p>This policy explains what personal information {BUSINESS} collects through revenueonehq.com and how we use it.</p>
       <h2>What we collect</h2>
       <ul>
-        <li><b>Details you give at payment:</b> such as your name, email address and phone number. Razorpay processes the payment and shares the transaction details with us. We never receive your full card, UPI or bank details.</li>
+        <li><b>Details you give in the booking form:</b> whether you are a developer or landowner, your name, email address, WhatsApp number, project type and location, and your preferred call date and time. These are stored with your payment in our Razorpay account so we can contact you.</li>
+        <li><b>Payment details:</b> Razorpay processes the payment and shares the transaction details with us. We never receive your full card, UPI or bank details.</li>
         <li><b>Details you share with us:</b> on the phone, WhatsApp, email or during the call, such as information about your project.</li>
         <li><b>Website usage data:</b> we use the Meta Pixel and Google tag <Check>delete this line if you do not install them</Check>. These use cookies and similar technology to measure visits and ad results, and to show our ads to people who visited this website.</li>
       </ul>
