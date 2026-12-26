@@ -1,27 +1,47 @@
 # design-as-code-conversion
 
-RevenueOne HQ landing page for a ₹49 property sales strategy call, built from the approved design as plain HTML, CSS and JavaScript (no frameworks, no server). It runs on basic Hostinger hosting.
+RevenueOne HQ landing page for a ₹49 property sales strategy call, built from the approved design with **React** (via Vite).
+Every page is pre-rendered to plain HTML at build time, so the finished site is just static files: it runs on basic Hostinger hosting with no server, and shows instantly before JavaScript loads.
 
-## Folders
+## Where to change things
 
-- `site/`: the website. Everything inside this folder goes into Hostinger's `public_html`.
-  - `index.html`: landing page
-  - `thank-you.html`: page buyers land on after paying (set as the Razorpay redirect)
-  - `terms.html`, `privacy.html`, `refund.html`, `shipping.html`, `contact.html`: policy pages
-  - `assets/`: styles, script, fonts and compressed images
-- `review/`: a comparison image used while checking the design (not part of the website)
+| What | File |
+|---|---|
+| Razorpay button ID, YouTube video ID, Deepak's photo | `src/config.js` |
+| Meta Pixel and Google tag (added to every page) | `tracking-tags.html` |
+| Landing page text: case studies, FAQ, steps, etc. | `src/content.js` |
+| Landing page layout | `src/pages/Home.jsx` |
+| Thank-you page | `src/pages/ThankYou.jsx` |
+| Terms, Privacy, Refund, Shipping, Contact | `src/pages/Policies.jsx` |
+| Page titles and descriptions | `src/pages.js` |
+| Colours and styles | `src/styles.css` |
+| Images, favicon, `.htaccess`, `robots.txt` | `public/` |
 
 ## Before going live
 
-- Paste the Razorpay Payment Button code where `index.html` says `RAZORPAY PAYMENT BUTTON: PASTE HERE`.
-- Paste the Meta Pixel and Google tag where each page says `PASTE HERE`.
-- Fill in every yellow `[[FILL: ...]]` / `[[CHECK: ...]]` marker on the policy and thank-you pages.
-- Add the photo of Deepak (see the comment above "Your photo" in `index.html`).
+- Add the Razorpay Payment Button ID (`pl_...`) in `src/config.js`.
+- Paste the Meta Pixel and Google tag into `tracking-tags.html`.
+- Fill in every yellow `[[FILL: ...]]` / `[[CHECK: ...]]` marker (in `src/pages/ThankYou.jsx` and `src/pages/Policies.jsx`).
+- Add Deepak's photo to `public/assets/img/` and its file name in `src/config.js`.
 
-## Making the upload ZIP
+## Build
 
-Zip the contents of `site/` (not the folder itself), so `index.html` sits at the top level of the ZIP:
+Needs Node.js 20.19+ (or 22.12+).
 
 ```bash
-cd site && zip -r -X ../revenueonehq-site.zip .
+npm install
 ```
+
+```bash
+npm run zip
+```
+
+This builds the site into `dist/` and makes `revenueonehq-site.zip` with `index.html` at the top level, ready to extract into Hostinger's `public_html`.
+`npm run dev` starts a local preview while editing.
+
+## Folders
+
+- `src/`: React code, content and styles
+- `public/`: files copied as-is into the site
+- `scripts/prerender.mjs`: writes each page as finished HTML after the build
+- `review/`: design comparison image (not part of the website)
