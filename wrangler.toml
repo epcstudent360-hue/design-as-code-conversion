@@ -1,0 +1,4 @@
+# Cloudflare Pages settings. The Razorpay keys are NOT here: add them in the Cloudflare dashboard.
+name = "revenueonehq"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"

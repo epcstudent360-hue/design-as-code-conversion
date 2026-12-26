@@ -1,16 +1,16 @@
 # design-as-code-conversion
 
 RevenueOne HQ landing page for a ₹49 property sales strategy call, built from the approved design with **React** (via Vite).
-Every page is pre-rendered to plain HTML at build time, so pages show instantly before JavaScript loads. Payment is an on-page booking form that opens Razorpay Checkout (UPI QR first) over the page; two small PHP files in `public/api/` create the Razorpay order and verify the payment signature. Hostinger's standard hosting runs PHP, so no extra server is needed.
+Every page is pre-rendered to plain HTML at build time, so pages show instantly before JavaScript loads. Hosted free on **Cloudflare Pages**, which builds the site from this GitHub repository on every push. Payment is an on-page booking form that opens Razorpay Checkout (UPI QR first) over the page; two small Cloudflare Pages Functions in `functions/api/` create the Razorpay order and verify the payment signature.
 
 ## Where to change things
 
 | What | File |
 |---|---|
 | YouTube video ID, Deepak's photo | `src/config.js` |
-| Booking form fields and options | `src/components/BookingForm.jsx` (and the same lists in `public/api/create-order.php`) |
-| Price charged | `public/api/config.php` |
-| Razorpay keys | **only on the server:** `public_html/api/keys.php`, made by copying `api/keys-example.php` (never committed) |
+| Booking form fields and options | `src/components/BookingForm.jsx` (and the same lists in `functions/_razorpay.js`) |
+| Price charged | `functions/_razorpay.js` |
+| Razorpay keys | **only in Cloudflare:** Workers & Pages → revenueonehq → Settings → Variables and Secrets: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` (type Secret). Never in this repository. |
 | Meta Pixel and Google tag (added to every page) | `tracking-tags.html` |
 | Landing page text: case studies, FAQ, steps, etc. | `src/content.js` |
 | Landing page layout | `src/pages/Home.jsx` |
@@ -18,17 +18,22 @@ Every page is pre-rendered to plain HTML at build time, so pages show instantly 
 | Terms, Privacy, Refund, Shipping, Contact | `src/pages/Policies.jsx` |
 | Page titles and descriptions | `src/pages.js` |
 | Colours and styles | `src/styles.css` |
-| Images, favicon, `.htaccess`, `robots.txt` | `public/` |
+| Images, favicon, `_headers` (caching), `robots.txt` | `public/` |
 
 ## Before going live
 
-- On Hostinger, copy `public_html/api/keys-example.php` to `keys.php` and put the Razorpay Live Key ID and Key Secret in it.
+- In Cloudflare, add `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` (Secret), then redeploy.
 - Each booking's form details appear in Razorpay under the order's **Notes** (Transactions → Orders).
 - Paste the Meta Pixel and Google tag into `tracking-tags.html`.
 - Fill in every yellow `[[FILL: ...]]` / `[[CHECK: ...]]` marker (in `src/pages/ThankYou.jsx` and `src/pages/Policies.jsx`).
 - Add Deepak's photo to `public/assets/img/` and its file name in `src/config.js`.
 
-## Build
+## Cloudflare Pages settings
+
+- Framework preset: None. Build command: `npm run build`. Build output directory: `dist`. Node version comes from `.node-version`.
+- Custom domain: revenueonehq.com (nameservers pointed to Cloudflare).
+
+## Build locally
 
 Needs Node.js 20.19+ (or 22.12+).
 
@@ -37,15 +42,7 @@ npm install
 ```
 
 ```bash
-npm run zip
+npm run build
 ```
 
-This builds the site into `dist/` and makes `revenueonehq-site.zip` with `index.html` at the top level, ready to extract into Hostinger's `public_html`.
-`npm run dev` starts a local preview while editing.
-
-## Folders
-
-- `src/`: React code, content and styles
-- `public/`: files copied as-is into the site
-- `scripts/prerender.mjs`: writes each page as finished HTML after the build
-- `review/`: design comparison image (not part of the website)
+`npm run dev` starts a local preview while editing (the payment functions need `npx wrangler pages dev dist` with a `.dev.vars` file, which is git-ignored).

@@ -8,3 +8,5 @@ dist-ssr/
 
 # Razorpay keys live only on the server
 public/api/keys.php
+.wrangler/
+.dev.vars

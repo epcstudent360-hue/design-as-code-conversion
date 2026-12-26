@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { track } from '../track.js';
 
-// Options shown in the form. The same lists are checked again in public/api/create-order.php,
+// Options shown in the form. The same lists are checked again in functions/_razorpay.js,
 // so if you change one here, change it there too.
 export const ROLES = ['Developer', 'Landowner'];
 export const PROJECT_TYPES = ['Plotted development', 'Independent villa', 'Apartment', 'Commercial building', 'Other'];
@@ -74,7 +74,7 @@ export function BookingForm() {
 
     setStatus('starting');
     try {
-      const [{ ok, body }] = await Promise.all([postJSON('api/create-order.php', f), loadCheckout()]);
+      const [{ ok, body }] = await Promise.all([postJSON('api/create-order', f), loadCheckout()]);
       if (!ok) {
         if (body.fields) setErrors(body.fields);
         setMessage(body.error || 'Could not start the payment. Please try again.');
@@ -107,7 +107,7 @@ export function BookingForm() {
         },
         handler: async (r) => {
           setStatus('verifying');
-          const v = await postJSON('api/verify-payment.php', {
+          const v = await postJSON('api/verify-payment', {
             order_id: r.razorpay_order_id, payment_id: r.razorpay_payment_id, signature: r.razorpay_signature,
           }).catch(() => ({ ok: false, body: {} }));
           if (v.ok && v.body.ok) {
